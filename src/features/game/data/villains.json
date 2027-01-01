@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Hyena Pack",
+    "tier": 1,
+    "enemies": ["hyena", "hyena"],
+    "scale": 0.42
+  },
+  {
+    "name": "Rogue Wild Boar",
+    "tier": 1,
+    "enemies": ["boar"],
+    "scale": 0.96
+  },
+  {
+    "name": "Warthog Trio",
+    "tier": 1,
+    "enemies": ["hog", "hog", "hog"],
+    "scale": 0.53
+  },
+  {
+    "name": "Alpha African Lion",
+    "tier": 2,
+    "enemies": ["lion"],
+    "scale": 1.18
+  },
+  {
+    "name": "Lone Siberian Tiger",
+    "tier": 2,
+    "enemies": ["tiger"],
+    "scale": 1.25
+  },
+  {
+    "name": "Grizzly Bear",
+    "tier": 2,
+    "enemies": ["grizzly"],
+    "scale": 1.28
+  },
+  {
+    "name": "Bull Elephant Seal",
+    "tier": 2,
+    "enemies": ["seal"],
+    "scale": 1.32
+  },
+  {
+    "name": "Komodo Pack",
+    "tier": 2,
+    "enemies": ["komodo", "komodo", "boar"],
+    "scale": 0.67
+  },
+  {
+    "name": "Musth Bull Elephant",
+    "tier": 3,
+    "enemies": ["elephant"],
+    "scale": 1.45
+  },
+  {
+    "name": "Rampaging Rhino",
+    "tier": 3,
+    "enemies": ["rhino"],
+    "scale": 1.6
+  },
+  {
+    "name": "Territorial Hippo",
+    "tier": 3,
+    "enemies": ["hippo"],
+    "scale": 1.65
+  },
+  {
+    "name": "Polar Bear",
+    "tier": 3,
+    "enemies": ["polar"],
+    "scale": 1.8
+  },
+  {
+    "name": "River Ambush",
+    "tier": 3,
+    "enemies": ["nile", "snake"],
+    "scale": 1.17
+  },
+  {
+    "name": "Ancient Salty",
+    "tier": 4,
+    "enemies": ["salty"],
+    "scale": 1.85
+  },
+  {
+    "name": "Ngandong Tiger",
+    "tier": 4,
+    "enemies": ["ngandong"],
+    "scale": 2.02
+  },
+  {
+    "name": "Saber-tooth",
+    "tier": 4,
+    "enemies": ["saber"],
+    "scale": 2.12
+  },
+  {
+    "name": "Atlas Lion",
+    "tier": 4,
+    "enemies": ["atlas"],
+    "scale": 2.08
+  },
+  {
+    "name": "American Lion",
+    "tier": 4,
+    "enemies": ["american"],
+    "scale": 2.15
+  }
+]

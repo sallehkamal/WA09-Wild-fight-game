@@ -1,6 +1,6 @@
 # Wild Apex
 ## Status
-In Progress
+Merged
 ## Goal
 Deliver the local single-player battler in [the supplied roadmap](../../../wild_fight_game_project_spec.md).
 ## In Scope

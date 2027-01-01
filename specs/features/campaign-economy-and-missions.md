@@ -1,6 +1,6 @@
 # Campaign, economy and missions
 ## Status
-Planned
+Implemented
 ## Goal
 Progress through four villain tiers and recruit the full roster.
 ## Out of Scope

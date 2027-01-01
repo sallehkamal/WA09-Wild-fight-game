@@ -1,6 +1,6 @@
 # Combat and roster
 ## Status
-Planned
+Implemented
 ## Goal
 Build a squad and resolve tactical battles with the [specified signatures](../../wild_fight_game_project_spec.md).
 ## Out of Scope

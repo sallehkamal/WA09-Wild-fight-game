@@ -1,6 +1,6 @@
 # Game data v1
 ## Status
-Planned
+Implemented
 ## Contract
 - REQ-001 to REQ-008. WHEN loading animals.json THE SYSTEM SHALL validate 19 distinct identifiers, names, tier 1–4, role, signature, description, positive HP, attack, defense and speed. Weight is tier + 1. A turn takes an action, target unit index and a roll in [0,1). Ties preserve deployment order. Damage rounds to nearest integer after armor and mitigation with minimum 1.
 - REQ-009 to REQ-013. WHEN loading villains.json and missions.json THE SYSTEM SHALL check ordered tier, encounter name, one to three known enemies, stat scale and three distinct mission identifiers with goals and rewards.

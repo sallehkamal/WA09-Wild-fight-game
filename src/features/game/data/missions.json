@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reptile",
+    "title": "Win 3 battles with a reptile",
+    "goal": 3,
+    "reward": 120
+  },
+  {
+    "id": "rhino",
+    "title": "Beat Rampaging Rhino without a loss",
+    "goal": 1,
+    "reward": 160
+  },
+  {
+    "id": "stacks",
+    "title": "Inflict 10 Bleed or Venom stacks",
+    "goal": 10,
+    "reward": 100
+  }
+]
