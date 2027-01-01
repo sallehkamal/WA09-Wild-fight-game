@@ -44,7 +44,6 @@ body {
   filter: hue-rotate(295deg);
 }
 header,
-.toolbar,
 .squad,
 label {
   display: flex;
@@ -303,8 +302,7 @@ b {
 }
 .stats span,
 .signature,
-.coins,
-.life {
+.coins {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -342,9 +340,7 @@ b {
 }
 .panel,
 nav,
-.squad,
-.unit,
-.toolbar {
+.squad {
   background: #11161df5;
   border: 1px solid #ffffff24;
   border-radius: 16px;
@@ -386,8 +382,7 @@ nav button {
   border: 1px solid transparent;
   border-radius: 10px;
 }
-.squad,
-.toolbar {
+.squad {
   padding: 13px 20px;
   margin: 16px auto;
   justify-content: flex-start;
@@ -410,8 +405,7 @@ nav button {
   gap: 16px;
 }
 .stage-list,
-.preview,
-.controls {
+.preview {
   padding: 26px;
 }
 .stage-list h2,
@@ -493,82 +487,6 @@ main:not(.starter) p,
 .collection strong {
   color: #fff;
 }
-.toolbar {
-  justify-content: space-between;
-}
-.teams {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-  gap: 32px;
-  margin: 30px 0;
-}
-.teams section > div {
-  display: flex;
-  gap: 9px;
-  justify-content: center;
-  margin-top: 14px;
-}
-.unit {
-  --bar: #5de2a6;
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  gap: 7px;
-  min-width: 0;
-  width: 210px;
-  padding: 10px;
-  border: 2px solid #ffffff30;
-  position: relative;
-}
-.unit.enemy {
-  --bar: #fa786e;
-}
-.unit[aria-pressed="true"] {
-  border-color: #ff796c;
-}
-.unit.acting {
-  box-shadow: 0 0 22px #ffd12c55;
-  border-color: var(--gold);
-}
-.unit:has(.effects:not(:empty)) {
-  padding-bottom: 8px;
-}
-.unit > span:first-child {
-  width: 100%;
-  border-radius: 10px;
-}
-.unit .portrait {
-  width: 100%;
-}
-.life {
-  font-size: 13px;
-}
-.effects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  justify-content: center;
-}
-.effects .badge {
-  letter-spacing: 0.4px;
-  color: #ffbd5a;
-  font-size: 11px;
-}
-.controls,
-.log {
-  text-align: center;
-}
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 18px 0 22px;
-}
-.log {
-  margin-top: 14px;
-  line-height: 1.8;
-}
 .still * {
   transition: none !important;
 }
@@ -623,13 +541,6 @@ main:not(.starter) p,
   }
   .art .portrait {
     height: 100%;
-  }
-  .unit {
-    padding: 6px;
-    font-size: 13px;
-  }
-  .teams {
-    gap: 10px;
   }
 }
 @media (max-width: 760px) {
@@ -747,15 +658,13 @@ main:not(.starter) p,
     flex-direction: column;
     padding: 10px 0;
   }
-  .map,
-  .teams {
+  .map {
     grid-template-columns: 1fr;
   }
   .preview {
     grid-row: 1;
   }
-  .squad,
-  .toolbar {
+  .squad {
     padding: 10px;
     gap: 5px;
     font-size: 12px;
@@ -785,42 +694,8 @@ main:not(.starter) p,
     font-size: 20px;
   }
   .preview,
-  .stage-list,
-  .controls {
+  .stage-list {
     padding: 16px;
-  }
-  .teams {
-    margin: 10px auto;
-    gap: 12px;
-  }
-  .teams section:last-child {
-    grid-row: 1;
-  }
-  .unit {
-    width: 135px;
-    gap: 3px;
-    font-size: 12px;
-  }
-  .unit > span:first-child {
-    width: min(100%, 86px);
-  }
-  .life {
-    font-size: 11px;
-  }
-  .teams section > div {
-    margin-top: 6px;
-  }
-  .actions {
-    gap: 5px;
-    margin: 12px 0;
-  }
-  .actions button {
-    padding: 9px 4px;
-    font: 700 12px Arial;
-    flex: 1;
-    flex-direction: column;
-    text-transform: none;
-    box-shadow: none;
   }
   .log,
   main:not(.starter) p {

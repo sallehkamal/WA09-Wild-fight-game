@@ -1,197 +1,141 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { Flag, Shield, Swords, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { Progress } from "@/components/ui/Progress";
 import { Switch } from "@/components/ui/Switch";
 import { animal, stages } from "../catalog";
-import { decide, type Battle, type Unit } from "../combat";
-import { useGame, feedback } from "../useGame";
-import { Portrait } from "./Portrait";
+import type { Battle } from "../combat";
+import { useGame } from "../useGame";
+import { useTurn } from "../useTurn";
+import { Battlefield } from "./Battlefield";
+import "./arena.css";
 
-function Fighter({
-  unit: u,
-  isActive,
-  isTarget,
-  onSelect,
-}: {
-  unit: Unit;
-  isActive: boolean;
-  isTarget: boolean;
-  onSelect: () => void;
-}) {
-  const a = animal(u.id);
-  return (
-    <Button
-      variant="plain"
-      className={
-        "unit " + (u.isEnemy ? "enemy " : "") + (isActive ? "acting" : "")
-      }
-      disabled={!u.hp || !u.isEnemy}
-      aria-pressed={isTarget}
-      onClick={onSelect}
-    >
-      <motion.span
-        key={u.hp}
-        initial={{ x: 0 }}
-        animate={{ x: u.hp < u.max ? [0, -5, 6, -3, 0] : 0 }}
-        transition={{ duration: 0.22 }}
-      >
-        <Portrait id={u.id} />
-      </motion.span>
-      <strong>{a.name}</strong>
-      <Progress label={a.name + " HP"} value={(u.hp / u.max) * 100} />
-      <span className="life">
-        {u.hp} / {u.max} <Zap size={15} fill={u.energy ? "#ffc144" : "none"} />
-      </span>
-      <motion.span
-        className="effects"
-        key={JSON.stringify(u.effects)}
-        initial={{ scale: 0.88 }}
-        animate={{ scale: 1 }}
-      >
-        {!u.hp
-          ? "KO"
-          : Object.entries(u.effects).map(([key, value]) => (
-              <Badge key={key}>
-                {key} {value > 1 ? value : ""}
-              </Badge>
-            ))}
-        {u.hp > 0 && u.shield > 0 && <Badge>Shield {u.shield}</Badge>}
-      </motion.span>
-    </Button>
-  );
-}
 export function Arena({ fight: b }: { fight: Battle }) {
-  const { save, play, reward, leave, enter } = useGame();
-  const [isAuto, setAuto] = useState(false);
-  const [selected, setSelected] = useState(-1);
-  const actor = b.units[b.turn];
+  const { reward, leave, enter } = useGame();
+  const {
+    isAuto,
+    setAuto,
+    hasMotion,
+    sequence,
+    actor,
+    target,
+    isWaiting,
+    begin,
+    setSelection,
+  } = useTurn(b);
   const info = animal(actor.id);
-  const target = b.units[selected]?.hp
-    ? selected
-    : b.units.findIndex((u) => u.isEnemy && u.hp > 0);
-  const isWaiting = !!b.outcome || actor.isEnemy || isAuto;
-  useEffect(() => {
-    if (b.outcome || (!actor.isEnemy && !isAuto)) return;
-    const timer = setTimeout(
-      () => {
-        const choice = decide(b);
-        feedback(save.sound, 155);
-        play(choice.action, choice.target);
-      },
-      isAuto ? 360 : 850,
-    );
-    return () => clearTimeout(timer);
-  }, [actor, b, isAuto, play, save.sound]);
   const isWin = b.outcome === "Victory";
+  const isOver = b.outcome && !sequence;
+  const action = sequence?.action;
+  const move =
+    action === "skill"
+      ? info.skill
+      : action === "defend"
+        ? "Defend"
+        : "Basic attack";
+  const stage = stages[b.stage];
+  const hasNext = isWin && b.stage < stages.length - 1;
   return (
-    <main className={"arena biome" + stages[b.stage].tier}>
-      <section className="toolbar">
-        <Button variant="icon" aria-label="Leave battle" onClick={leave}>
-          <Flag />
-        </Button>
-        <h2>{stages[b.stage].name}</h2>
-        <label>
-          Auto
-          <Switch checked={isAuto} onCheckedChange={setAuto} />
-        </label>
-      </section>
-      <div className="teams">
-        {[false, true].map((side) => (
-          <section key={String(side)}>
-            <h3>{side ? "Rivals" : "Your squad"}</h3>
-            <div>
-              {b.units
-                .filter((u) => u.isEnemy === side)
-                .map((u) => (
-                  <Fighter
-                    key={u.slot}
-                    unit={u}
-                    isActive={!b.outcome && u.slot === b.turn}
-                    isTarget={u.slot === target && !b.outcome}
-                    onSelect={() => setSelected(u.slot)}
-                  />
-                ))}
-            </div>
-          </section>
-        ))}
-      </div>
-      <Card className="controls">
-        {b.outcome ? (
-          <>
-            <h2>
-              {b.outcome} · +{reward} tokens
-            </h2>
-            <div className="flex gap-3 justify-center mt-4 flex-wrap">
+    <main
+      className={"arena biome" + stage.tier + (hasMotion ? "" : " reduced")}
+    >
+      <div className="match">
+        <div className="match-title">
+          <Button variant="icon" aria-label="Leave battle" onClick={leave}>
+            <Flag />
+          </Button>
+          <h2>{stage.name}</h2>
+          <label>
+            Auto
+            <Switch
+              checked={isAuto}
+              onCheckedChange={setAuto}
+              disabled={!!isOver}
+            />
+          </label>
+        </div>
+        <Battlefield
+          battle={b}
+          sequence={sequence}
+          target={target}
+          select={setSelection}
+        />
+        <Card className="controls">
+          {isOver ? (
+            <div className="result">
+              <h2>
+                {b.outcome} · +{reward} tokens
+              </h2>
               <Button variant="outline" onClick={leave}>
                 Campaign
               </Button>
               <Button
                 onClick={() => {
-                  setSelected(-1);
-                  enter(isWin && b.stage < 17 ? b.stage + 1 : b.stage);
+                  setSelection(-1);
+                  enter(hasNext ? b.stage + 1 : b.stage);
                 }}
               >
-                {isWin && b.stage < 17 ? "Next battle" : "Fight again"}
+                {hasNext ? "Next battle" : "Fight again"}
               </Button>
             </div>
-          </>
-        ) : (
-          <>
-            <p aria-live="polite">
-              Round {b.round} ·{" "}
-              {actor.isEnemy
-                ? "Rival turn"
-                : isAuto
-                  ? "Auto battle"
-                  : "Your turn"}{" "}
-              · <b>{info.name}</b>
-            </p>
-            {b.units.some((u) => u.hp && u.effects.Enrage) && (
-              <strong className="text-red-400">
-                Enraged! Boss uses stronger skills every turn.
-              </strong>
-            )}
-            <div className="actions">
-              <Button
-                disabled={isWaiting}
-                onClick={() => play("basic", target)}
-              >
-                <Swords /> Basic attack
-              </Button>
-              <Button
-                variant="outline"
-                disabled={isWaiting || !actor.energy}
-                onClick={() => play("skill", target)}
-              >
-                <Zap />
-                {info.skill}
-              </Button>
-              <Button
-                variant="outline"
-                disabled={isWaiting}
-                onClick={() => play("defend", target)}
-              >
-                <Shield />
-                Defend
-              </Button>
-            </div>
-            <p>
-              {actor.energy
-                ? info.description
-                : "Basic attacks charge your signature. Defend blocks 40% damage."}
-            </p>
-            <small>
-              Choose a rival to target · {animal(b.units[target].id).name}
-            </small>
-          </>
-        )}
-      </Card>
+          ) : (
+            <>
+              <div className="turn" aria-live="polite">
+                <span className="round">
+                  Round {sequence?.before.round ?? b.round}
+                </span>
+                <strong>
+                  {actor.isEnemy
+                    ? "Rival turn"
+                    : isAuto
+                      ? "Auto battle"
+                      : "Your turn"}{" "}
+                  · <b>{info.name}</b>
+                </strong>
+                {b.units.some((u) => u.hp && u.effects.Enrage) && (
+                  <strong className="text-red-400">Enraged!</strong>
+                )}
+              </div>
+              <div className="actions">
+                <Button
+                  disabled={isWaiting}
+                  onClick={() => begin("basic", target)}
+                >
+                  <Swords /> Basic attack
+                </Button>
+                <Button
+                  variant="outline"
+                  className="ability"
+                  disabled={isWaiting || !actor.energy}
+                  onClick={() => begin("skill", target)}
+                >
+                  <Zap />
+                  {info.skill}
+                </Button>
+                <Button
+                  variant="outline"
+                  disabled={isWaiting}
+                  onClick={() => begin("defend", target)}
+                >
+                  <Shield />
+                  Defend
+                </Button>
+              </div>
+              <p>
+                {sequence
+                  ? info.name + " · " + move
+                  : actor.energy
+                    ? info.description
+                    : "Basic attacks charge your signature. Defend blocks 40% damage."}
+              </p>
+            </>
+          )}
+        </Card>
+      </div>
       <div className="log" role="log">
-        {b.log.slice(0, 4).join("  /  ")}
+        {b.log.slice(0, 4).join("  /  ") ||
+          (b.units.filter((u) => u.isEnemy).length > 1
+            ? "Select a rival on the field or in the health bars."
+            : "")}
       </div>
     </main>
   );

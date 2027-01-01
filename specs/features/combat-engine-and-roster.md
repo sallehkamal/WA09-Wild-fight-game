@@ -17,9 +17,15 @@ Cloud saves, multiplayer and real money.
 - REQ-007 WHEN a combatant acts THE SYSTEM SHALL show HP, energy, effects, turn and action feedback and support manual targeting and automated turns.
 - REQ-008 WHEN a villain acts THE SYSTEM SHALL focus lowest HP in tier one, prioritize buffs and venom in two, area and control in three and enrage bosses below 40% with a warning and faster signatures.
 
+- REQ-015 WHEN a fighter attacks THE SYSTEM SHALL stage its approach, contact, recoil and recovery, including visible reactions on every damaged unit. Show the actual HP loss at impact and a distinct skill or defensive effect.
+- REQ-016 WHILE an action is playing THE SYSTEM SHALL resolve the command exactly once, block repeated input, and defer AI and the result screen until recovery. Cancel pending work on leaving.
+- REQ-017 WHEN motion is disabled THE SYSTEM SHALL preserve turn order and feedback without movement or animation delays.
+
 ## Error and Empty States
 
 Reject invalid commands without spending resources. Offer starter selection on a blank save and explain invalid saves. Disable unavailable actions and explain unlock conditions.
+
+Fallen fighters cannot act or be selected. Each duplicate rival has its own target. Leaving before contact cancels the pending action.
 
 ## Acceptance Criteria
 
@@ -31,3 +37,6 @@ Reject invalid commands without spending resources. Offer starter selection on a
 - REQ-006 Given a constricted fighter, When its turn arrives, Then it loses a fraction of max HP and skips the action.
 - REQ-007 Given a running auto battle, When auto is disabled, Then the next playable turn waits for input.
 - REQ-008 Given a boss at exactly 40% HP, When one more damage lands, Then enrage activates once.
+- REQ-015 Given two opposing squads, When a basic attack, skill or guard is chosen, Then the actor performs the move, affected units show updated HP or protection and survivors return to formation.
+- REQ-016 Given a command in flight, When another command or an AI timer would run, Then the first action resolves once before advancing. Given a pending strike, When the player leaves, Then it cannot land in a later encounter.
+- REQ-017 Given reduced motion, When an attack resolves, Then HP updates without waiting for a lunge.
