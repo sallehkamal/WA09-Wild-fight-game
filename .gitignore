@@ -1,0 +1,11 @@
+node_modules/
+.npm/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.tmp/
+.env*
+test-results/
+playwright-report/
